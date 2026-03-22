@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Book extends Model
@@ -41,6 +42,11 @@ class Book extends Model
         return $this->belongsTo(Publisher::class);
     }
 
+    public function recordings(): HasMany
+    {
+        return $this->hasMany(Recording::class);
+    }
+
     public function reviews(): MorphMany
     {
         return $this->morphMany(Review::class, 'reviewable');
@@ -50,7 +56,7 @@ class Book extends Model
     {
         return $this->belongsToMany(Customer::class)
             ->using(Loan::class)
-            ->withPivot(['id', 'due_back_at', 'returned_at']);
+            ->withPivot(['due_back_at', 'returned_at']);
     }
 
     public function currentLoans(): BelongsToMany

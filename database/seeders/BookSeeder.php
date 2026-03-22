@@ -16,11 +16,14 @@ class BookSeeder extends Seeder
      */
     public function run(): void
     {
+        $genre = Genre::inRandomOrder()->whereDoesntHave('parent')->first()
+            ?? Genre::factory()->create();
+
         Book::factory()
-            ->for(Author::inRandomOrder()->first())
-            ->for(Publisher::inRandomOrder()->first())
-            ->for(Genre::inRandomOrder()->whereDoesntHave('parent')->first())
-            ->state(['subgenre_id' => fn (array $attributes) => Genre::inRandomOrder()->where('parent_id', $attributes['genre_id'])->first()->getKey()])
+            ->for(Author::inRandomOrder()->first() ?? Author::factory()->create())
+            ->for(Publisher::inRandomOrder()->first() ?? Publisher::factory()->create())
+            ->for($genre)
+            ->state(['subgenre_id' => fn (array $attributes) => Genre::inRandomOrder()->where('parent_id', $attributes['genre_id'])->first()?->getKey()])
             ->create();
     }
 }

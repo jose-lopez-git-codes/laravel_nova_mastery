@@ -3,7 +3,9 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "build-loan-fields": "cd nova-components/LoanFields && npm run dev",
+        "build-loan-fields-prod": "cd nova-components/LoanFields && npm run prod"
     },
     "devDependencies": {
         "@vitejs/plugin-vue": "^4.2.3",

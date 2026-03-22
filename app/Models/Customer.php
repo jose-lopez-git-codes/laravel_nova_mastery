@@ -7,10 +7,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Laravel\Nova\Actions\Actionable;
 
 class Customer extends Model
 {
-    use HasFactory;
+    use HasFactory, Actionable;
+
+    protected $casts = [
+        'joined_at' => 'datetime',
+    ];
 
     public function reviews(): MorphMany
     {
@@ -26,7 +31,8 @@ class Customer extends Model
     {
         return $this->belongsToMany(Book::class)
             ->using(Loan::class)
-            ->withPivot(['id', 'due_back_at', 'returned_at']);
+            ->withPivot(['due_back_at', 'returned_at'])
+            ->withTimestamps();
     }
 
     public function currentLoans(): BelongsToMany
