@@ -127,7 +127,9 @@ class Customer extends Resource
     public function actions(NovaRequest $request)
     {
         return [
-            resolve(SendCustomerDiscount::class)
+            resolve(SendCustomerDiscount::class, [
+                'user' => $request->user(),
+            ])
                 ->canRun(fn ($request, $customer) => $request->user()->email === 'test@test.com'),
         ];
     }

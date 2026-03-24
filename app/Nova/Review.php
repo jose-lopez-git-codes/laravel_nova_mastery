@@ -14,6 +14,7 @@ use Laravel\Nova\Fields\Number;
 use Laravel\Nova\Fields\Text;
 use Laravel\Nova\Fields\Trix;
 use Laravel\Nova\Http\Requests\NovaRequest;
+use Readit\StartRating\StartRating;
 
 class Review extends Resource
 {
@@ -74,10 +75,9 @@ class Review extends Resource
             Trix::make('Body')
                 ->rules('required', 'string', 'max:65535'),
 
-            Number::make('Stars')
-                ->min(1)
-                ->max(5)
-                ->rules('nullable', 'integer', 'min:1', 'max:5'),
+            StartRating::make('Stars')
+                ->maxStars(5)
+                ->rules('nullable', 'integer', 'min:1', 'max:10'),
 
             DateTime::make('Verified At')
                 ->nullable()

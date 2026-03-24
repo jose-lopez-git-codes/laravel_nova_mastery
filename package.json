@@ -5,7 +5,13 @@
         "dev": "vite",
         "build": "vite build",
         "build-loan-fields": "cd nova-components/LoanFields && npm run dev",
-        "build-loan-fields-prod": "cd nova-components/LoanFields && npm run prod"
+        "build-loan-fields-prod": "cd nova-components/LoanFields && npm run prod",
+        "build-start-rating": "cd nova-components/StartRating && npm run dev",
+        "build-start-rating-prod": "cd nova-components/StartRating && npm run prod",
+        "build-popular-books-bar-chart": "cd nova-components/PopularBooksBarChart && npm run dev",
+        "build-popular-books-bar-chart-prod": "cd nova-components/PopularBooksBarChart && npm run prod",
+        "build-nyt-bestsellers": "cd nova-components/NytBestsellers && npm run dev",
+        "build-nyt-bestsellers-prod": "cd nova-components/NytBestsellers && npm run prod"
     },
     "devDependencies": {
         "@vitejs/plugin-vue": "^4.2.3",

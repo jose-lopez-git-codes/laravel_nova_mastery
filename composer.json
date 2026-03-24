@@ -16,7 +16,10 @@
         "laravel/sanctum": "^3.2",
         "laravel/scout": "^11.1",
         "laravel/tinker": "^2.8",
-        "relationships/loan-fields": "@dev"
+        "relationships/loan-fields": "@dev",
+        "readit/start-rating": "@dev",
+        "readit/popular-books-bar-chart": "@dev",
+        "readit/nyt-bestsellers": "@dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
@@ -79,6 +82,18 @@
         {
             "type": "path",
             "url": "./nova-components/LoanFields"
+        },
+        {
+            "type": "path",
+            "url": "./nova-components/StartRating"
+        },
+        {
+            "type": "path",
+            "url": "./nova-components/PopularBooksBarChart"
+        },
+        {
+            "type": "path",
+            "url": "./nova-components/NytBestsellers"
         }
     ]
 }

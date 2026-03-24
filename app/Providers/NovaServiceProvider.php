@@ -15,6 +15,7 @@ use Laravel\Nova\Menu\MenuItem;
 use Laravel\Nova\Menu\MenuSection;
 use Laravel\Nova\Nova;
 use Laravel\Nova\NovaApplicationServiceProvider;
+use Readit\NytBestsellers\NytBestsellers;
 
 class NovaServiceProvider extends NovaApplicationServiceProvider
 {
@@ -49,6 +50,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
             ])
                 ->icon('book-open')
                 ->collapsable(),
+
+            (new NytBestsellers())->menu($request)
+                ->icon('newspaper'),
 
             MenuSection::make('Support', [
                 MenuItem::resource(User::class),
@@ -105,7 +109,9 @@ class NovaServiceProvider extends NovaApplicationServiceProvider
      */
     public function tools()
     {
-        return [];
+        return [
+            new NytBestsellers(),
+        ];
     }
 
     /**
